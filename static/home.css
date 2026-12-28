@@ -38,7 +38,7 @@
 @media(prefers-reduced-motion:no-preference){.scene .has-skill .joins{animation:joins .6s .15s cubic-bezier(.2,1.3,.4,1) both}@keyframes joins{from{opacity:0;transform:translateY(-46px)}}}
 .scene .trail{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px;padding-left:clamp(30px,4.6vw,76px);font-size:14px;line-height:1.55;color:#f0d3f7}.trail .new{color:#fff;font-weight:600}
 .scene .years{display:flex;left:0;right:0;bottom:0;height:62px;padding:0 max(3.4vw,20px);align-items:stretch;gap:0;background:rgb(255 255 255/.9);font-size:16px;transform:translateY(100%)}
-.years li{flex:1;display:grid;place-items:center;border-top:5px solid var(--rule);color:var(--soft);text-decoration:none;font-weight:500}.years li.past{border-color:var(--navy);color:var(--ink)}.years .now{border-color:var(--era);color:var(--ink);font-weight:700}.years ol{flex:1;display:flex}.years .skip-story{display:grid;place-items:center;padding:0 12px 0 24px;min-width:44px;color:var(--soft)}.years .skip-story:hover{color:var(--purple)}
+.years li{flex:1;display:grid;place-items:center;border-top:5px solid var(--rule);color:var(--soft);text-decoration:none;font-weight:500}.years li.past{border-color:var(--navy);color:var(--ink)}.years .now{border-color:var(--era);color:var(--ink);font-weight:700}.years ol{flex:1;display:flex}.years .skip-story{display:flex;align-items:center;padding:0 12px 0 24px;min-width:44px;color:var(--soft)}.years .skip-story:hover{color:var(--purple)}
 .scene .today{left:max(5vw,20px);width:48vw;top:calc(50% - 31px);translate:0 -50%;padding:0;border:0;transform:translateY(50px)}.scene .today h2{font-size:clamp(38px,4.9vw,84px);line-height:1.02;max-width:none}
 
 .scene .what{font-size:clamp(23px,min(2.35vw,4.6vh),42px);line-height:1.12;letter-spacing:-.025em}
@@ -77,4 +77,5 @@
 .tall .kind{font-size:clamp(15px,2.2vw,22px)}.tall .what{font-size:clamp(17px,min(5.4vw,2.85vh),42px)}.tall .when p{font-size:clamp(16px,2.6vw,25px)}
 .low .kind{font-size:14px}.low .what{font-size:clamp(16px,min(2.3vw,5.6vh),23px)}.low .when p{font-size:15px}
 @media(max-height:619px){.tall .kind{font-size:14px}.tall{--when:126px}.tall .what{font-size:16px}.tall .when p{font-size:14.5px}}
-.tall .years span{display:none}.tall .years .skip-story::first-letter{text-transform:uppercase}
+.tall .years span{display:none}.tall .years .skip-story{text-transform:capitalize}
+.years .skip-story{white-space:nowrap}.years .skip-story span{white-space:pre}
