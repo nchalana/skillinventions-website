@@ -15,14 +15,13 @@
 .draw{display:block;width:100%;max-width:330px;max-height:300px;margin:20px auto 0;overflow:visible}
 .silk{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);position:absolute;left:0;right:0;top:0;width:100%;height:min(720px,100vh);z-index:-1;pointer-events:none}#story{position:relative;isolation:isolate}
 .trail,.years,.ghost{display:none}
-.today{padding-top:48px;border-top:1px solid var(--rule)}.today h2{max-width:16ch}
 @media(min-width:700px){.stop{grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.2fr) minmax(0,1.2fr);align-items:start}.gain{grid-column:auto}}
 
 .scene{padding:0!important;overflow:clip;height:calc((var(--screens) + 1)*100vh - var(--bar));height:calc((var(--screens) + 1)*100svh - var(--bar))}.scene .pin{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));max-width:none;margin:0;padding:0;overflow-x:clip}
 .scene .pin>*,.scene .stop,.scene .stop>*{position:absolute}
 .scene .mark.big{inset:0;width:100%;height:100%;margin:0;pointer-events:none}.scene .mark.small{display:none}
-.scene .say,.scene .ladder,.scene .names,.scene .today,.scene .years{opacity:0;pointer-events:none;transition:opacity .28s,transform .4s cubic-bezier(.2,.7,.2,1)}
-.scene .on{opacity:1!important;transform:none!important}.scene .say.on,.scene .today.on,.scene .years.on{pointer-events:auto}
+.scene .say,.scene .ladder,.scene .names,.scene .years{opacity:0;pointer-events:none;transition:opacity .28s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.scene .on{opacity:1!important;transform:none!important}.scene .say.on,.scene .years.on{pointer-events:auto}
 .scene .say{left:max(5vw,20px);width:46vw;top:calc(50% - 24px);translate:0 -50%;padding:0;transform:translateY(-40px)}
 .scene .ladder{right:max(5vw,20px);top:9%;height:76%;grid-template-rows:repeat(8,1fr);width:min(23vw,270px);transform:translateX(30px);border:0}.scene .ladder li{height:100%;min-height:36px;font-size:15px}
 .scene .names{inset:4% 0 auto;margin:0;display:block}.scene .names>div{position:absolute;width:32vw;text-align:center;top:0}.scene .names .skill{left:2.5vw}.scene .names .inventions{right:2.5vw}
@@ -39,7 +38,6 @@
 .scene .trail{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px;padding-left:clamp(30px,4.6vw,76px);font-size:14px;line-height:1.55;color:#f0d3f7}.trail .new{color:#fff;font-weight:600}
 .scene .years{display:flex;left:0;right:0;bottom:0;height:62px;padding:0 max(3.4vw,20px);align-items:stretch;gap:0;background:rgb(255 255 255/.9);font-size:16px;transform:translateY(100%)}
 .years li{flex:1;display:grid;place-items:center;border-top:5px solid var(--rule);color:var(--soft);text-decoration:none;font-weight:500}.years li.past{border-color:var(--navy);color:var(--ink)}.years .now{border-color:var(--era);color:var(--ink);font-weight:700}.years ol{flex:1;display:flex}.years .skip-story{display:flex;align-items:center;padding:0 12px 0 24px;min-width:44px;color:var(--soft)}.years .skip-story:hover{color:var(--purple)}
-.scene .today{left:max(5vw,20px);width:48vw;top:calc(50% - 31px);translate:0 -50%;padding:0;border:0;transform:translateY(50px)}.scene .today h2{font-size:clamp(38px,4.9vw,84px);line-height:1.02;max-width:none}
 
 .scene .what{font-size:clamp(23px,min(2.35vw,4.6vh),42px);line-height:1.12;letter-spacing:-.025em}
 .scene .ghost{display:block;opacity:0;transition:opacity .4s;fill:#ece4f4}.scene [data-k=inventions] .ghost{fill:#e4e5f1}.scene .ghosts .ghost{opacity:1}
@@ -48,7 +46,7 @@
 @media(prefers-reduced-motion:no-preference){.scene:not(.ready) .mark.big [data-l]{opacity:0!important}.scene.ready .mark.big .half{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{clip-path:inset(100% -20% -5% -20%)}to{clip-path:inset(-5% -20% -5% -20%)}}}
 @media(max-height:719px){.scene .trail{display:none}}
 /* Without the scene, phones get the eight shifts as a row to swipe through. */
-@media(max-width:699px){#story:not(.scene) .names{margin-top:52px}#story:not(.scene) .stops{display:flex;gap:14px;margin:0 max(-5vw,-20px);padding:0 max(5vw,20px) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px)}#story:not(.scene) .stop{flex:none;width:84%;scroll-snap-align:start;grid-template-rows:auto 1fr 1fr;gap:12px;padding:20px 0 0;border:0}#story:not(.scene) .when{min-height:148px}#story:not(.scene) .when b{font-size:64px}#story:not(.scene) .when h2{line-height:1.25;letter-spacing:-.015em;font-size:21px;margin-top:8px}#story:not(.scene) .mark.small{height:112px}#story:not(.scene) .gain{padding:18px 20px 20px;display:flex;flex-direction:column}#story:not(.scene) .what{font-size:20px}#story:not(.scene) .draw{height:176px;margin-top:auto;padding-top:8px}#story:not(.scene) .today{margin-top:36px}}
+@media(max-width:699px){#story:not(.scene) .names{margin-top:52px}#story:not(.scene) .stops{display:flex;gap:14px;margin:0 max(-5vw,-20px);padding:0 max(5vw,20px) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px)}#story:not(.scene) .stop{flex:none;width:84%;scroll-snap-align:start;grid-template-rows:auto 1fr 1fr;gap:12px;padding:20px 0 0;border:0}#story:not(.scene) .when{min-height:148px}#story:not(.scene) .when b{font-size:64px}#story:not(.scene) .when h2{line-height:1.25;letter-spacing:-.015em;font-size:21px;margin-top:8px}#story:not(.scene) .mark.small{height:112px}#story:not(.scene) .gain{padding:18px 20px 20px;display:flex;flex-direction:column}#story:not(.scene) .what{font-size:20px}#story:not(.scene) .draw{height:176px;margin-top:auto;padding-top:8px}}
 /* The pinned story on upright phones and tablets: years on top, the words, then Skill over Inventions. */
 .tall{--when:clamp(136px,24vh,270px);--when:clamp(136px,24svh,270px)}
 .tall .say{left:max(5vw,20px);right:max(5vw,20px);width:auto;top:clamp(18px,3.4vh,64px);translate:none}.tall .say h1{font-size:clamp(36px,min(10.6vw,6.4vh),84px);max-width:none}.tall .say .lead{margin-top:14px;font-size:clamp(16px,2.3vw,22px)}.tall .say .actions{margin-top:18px!important;gap:6px 12px}
@@ -64,18 +62,17 @@
 @media(max-height:619px){.tall{--when:122px}.tall .gain{padding-block:9px 8px}.tall .kind{font-size:13px}.tall .what{font-size:16px;margin-top:2px}.tall .when{top:56px}.tall .when p{font-size:14px}}
 .tall .draw{grid-area:1/2/-1/3;width:100%;height:100%;margin:0}
 .tall .trail{grid-area:3/1/4/2;align-self:end;padding-left:clamp(20px,4vw,60px)}@media(max-height:899px),(max-width:599px){.tall .trail{display:none}}
-.tall .today{left:max(5vw,20px);right:max(5vw,20px);width:auto;top:72px;translate:none}.tall .today h2{font-size:clamp(32px,min(8.8vw,5.6vh),76px)}.tall .today .actions{margin-top:20px!important}
 /* Phones held sideways, and very short windows: the wide layout with everything closer together. */
-.low .say{width:50vw;top:50%}.low .say h1{font-size:clamp(28px,min(4.6vw,10.5vh),46px)}.low .say .lead{font-size:15px;line-height:1.4;margin-top:8px}.low .say .actions{margin-top:12px!important;gap:4px 12px}.low .say .btn,.low .today .btn{padding-block:6px}
+.low .say{width:50vw;top:50%}.low .say h1{font-size:clamp(28px,min(4.6vw,10.5vh),46px)}.low .say .lead{font-size:15px;line-height:1.4;margin-top:8px}.low .say .actions{margin-top:12px!important;gap:4px 12px}.low .say .btn{padding-block:6px}
 .low .ladder{top:5%;height:88%;width:26vw}.low .ladder li{min-height:0;font-size:clamp(12px,1.6vw,15px);gap:7px;line-height:1.1}
 .low .names h2{font-size:clamp(26px,4.6vw,44px)}.low .names p{font-size:15px}
 .low .when{top:3%}.low .when b{font-size:clamp(44px,16vh,84px)}.low .when h2{font-size:clamp(15px,2vw,19px);margin-top:4px;border-bottom-width:3px}.low .when p{font-size:14px;line-height:1.3}
 .low .gain{top:4%;bottom:58px;padding:12px 16px}.low .gain.inventions{padding-left:30px}.low .gain.skill{border-radius:0 44px 0 44px}.low .gain.inventions{border-radius:44px 0 44px 0}.low .kind{font-size:13px}.low .what{font-size:clamp(15px,min(2.1vw,5.2vh),21px);line-height:1.12;letter-spacing:-.01em;margin-top:2px}.low .draw{margin-top:4px}
 .low .years{height:48px;font-size:15px}.low .years li{border-top-width:4px}
-.low .today{width:50vw;top:44%}.low .today h2{font-size:clamp(24px,min(4vw,9.5vh),40px)}.low .today .actions{margin-top:14px!important}
 .scene .kind{font-size:clamp(17px,1.35vw,21px)}.scene .trail{font-size:clamp(15px,1.15vw,18px)}
 .tall .kind{font-size:clamp(15px,2.2vw,22px)}.tall .what{font-size:clamp(17px,min(5.4vw,2.85vh),42px)}.tall .when p{font-size:clamp(16px,2.6vw,25px)}
 .low .kind{font-size:14px}.low .what{font-size:clamp(16px,min(2.3vw,5.6vh),23px)}.low .when p{font-size:15px}
 @media(max-height:619px){.tall .kind{font-size:14px}.tall{--when:126px}.tall .what{font-size:16px}.tall .when p{font-size:14.5px}}
 .tall .years span{display:none}.tall .years .skip-story{text-transform:capitalize}
 .years .skip-story{white-space:nowrap}.years .skip-story span{white-space:pre}
+.scene .years:not(.on){visibility:hidden}

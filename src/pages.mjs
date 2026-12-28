@@ -8,7 +8,7 @@ import { shifts, stack, roles, industries, capabilities, products, presence as m
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
 const steps = list => `<ol class="steps">${list.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 const defs = list => `<dl class="defs">${list.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
-const cta = (title, text) => `<section class="band cta"><div class="wrap split end"><div><h2>${title}</h2><p>${text}</p></div><p class="actions">${btn(site.booking, 'Book a call')}${btn('/#store', 'See where to start', 'line')}</p></div></section>`;
+const cta = (title, text) => `<section class="band cta"><div class="wrap split end"><div><h2>${title}</h2><p>${text}</p></div><p class="actions">${btn(site.booking, 'Book a call')}${btn('/solutions', 'Browse solutions', 'line')}</p></div></section>`;
 const head = (title, lead, actions = '', art = '') => `<section class="band pagehead"><div class="wrap${art && ' solution'}"><div><h1>${title}</h1><p class="lead">${lead}</p>${actions && `<p class="actions">${actions}</p>`}</div>${art}</div></section>`;
 const art = (svg, kind = 'inventions') => `<div class="leaf ${kind} art">${svg}</div>`;
 const points = (title, list, text = '', pic = '') => `<section class="band"><div class="wrap split"><div><h2>${title}</h2>${text && `<p>${text}</p>`}${pic}</div><ul class="points">${list.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>`;
@@ -18,25 +18,6 @@ const journey = `<section class="band" id="journey"><div class="wrap">
 <div class="split"><h2>Over a decade of evolving with the industry</h2><p>Founded at the height of the mobile-first era, Skill Inventions has grown through each defining shift in enterprise technology. Each one changed how businesses operate, and each time we reshaped our practice to meet it.</p></div>
 <ol class="journey">${shifts.map(([y, n, d, c]) => `<li class="${c}"><b>${y}</b><h3>${n}</h3><p>${d}</p></li>`).join('')}</ol>
 <p class="closing">Eight shifts. One partner who was there for all of them.</p></div></section>`;
-
-const tiles = `<div class="tiles">${solutions.map(x => `<a class="tile" href="/solutions/${x.slug}">${icon(x.icon)}<b>${x.name}</b></a>`).join('')}</div>`;
-const finderData = JSON.stringify({ stages, solutions: solutions.map(x => ({ name: x.name, label: { finance: 'finance', 'hr-talent-acquisition': 'HR and hiring' }[x.slug] || x.name.toLowerCase(), title: x.title, pains: x.pains, people: x.people })) }).replace(/</g, '\\u003c');
-const guide = `<div id="finder"><div class="guide"><b>Find your starting point</b><ol><li>Team</li><li>Bottleneck</li><li>Current setup</li><li>First agent</li></ol><p>Takes about a minute.</p></div>
-<div class="panes"><div data-step="0"><h3 tabindex="-1">Which team has the longest queue?</h3>${tiles}</div>
-<div data-step="1" hidden><h3 tabindex="-1" id="finder-q2"></h3><div class="choices" id="finder-pains"></div></div>
-<div data-step="2" hidden><h3 tabindex="-1">Who does that work now?</h3><div class="choices" id="finder-stages"></div></div>
-<div data-step="3" hidden><h3 tabindex="-1" id="finder-name"></h3><div class="first" id="finder-first"></div><div class="two"><div><b id="finder-more-title"></b><ul id="finder-more"></ul></div><div><b>Still decided by your team</b><ul id="finder-people"></ul></div></div><p id="finder-path"></p>
-<p class="actions">${btn(site.booking, 'Book a call')}<a class="btn line" id="finder-overview" href="/solutions">See the full solution</a><a class="textlink" id="finder-send" href="/contact">Send this to us</a><button class="textbtn" id="finder-restart" type="button">Start again</button></p></div>
-<button class="textbtn" id="finder-back" type="button" hidden>Back</button></div></div>
-<script type="application/json" id="finder-data">${finderData}</script>`;
-
-const store = `<section class="band" id="store"><div class="wrap"><div class="split"><h2>Where is the work piling up?</h2><p>Name the team and the bottleneck, and see which agent belongs on it first.</p></div>${guide}</div></section>`;
-
-// Services are the Skill side of the company, products and solutions the Inventions side.
-const list = rows => `<ul>${rows.map(([h, n, t]) => `<li><a href="${h}"><b>${n}</b><span>${t}</span></a></li>`).join('')}</ul>`;
-const offer = `<section class="band" id="offer"><div class="wrap"><h2>Bring in the skill, the invention, or both</h2><div class="pair">
-<div class="leaf skill"><h3>Skill</h3><p>Engineers and specialists, for a project or a role.</p>${list([...capabilities.map(c => [`/capabilities/${c.slug}`, c.nav, c.short]), ['/public-sector', 'Public sector', 'AI agents and talent for agencies and prime vendors.']])}</div>
-<div class="leaf inventions"><h3>Inventions</h3><p>Agents and software, ready to put to work.</p>${list([['/solutions', 'Agentic AI solutions', 'Agents for nine parts of a business, from sales to procurement.'], ['/staffingos', 'StaffingOS', 'The AI platform for staffing companies.'], ...products.map(p => [`/staffingos#${p.id}`, p.name, `Part of StaffingOS. ${p.what}.`]), ['/platform-intelligence', 'Platform Intelligence', 'Checks resumes, credentials, and documents.']])}</div></div></div></section>`;
 
 // The one-page charter every agent works under. The three examples use made-up numbers.
 const charters = [
@@ -80,36 +61,12 @@ const gates = [
 const path = `<section class="band" id="path"><div class="wrap"><div class="split"><h2>A pilot should end in a verdict</h2><p>Too many AI trials drift on because nobody agreed what success looks like. Ours open with a number to beat and close with a yes or a no.</p></div>
 <ol class="gates">${gates.map(([t, d]) => `<li${t === 'Judge' ? ' class="gate"' : ''}><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>`;
 
-const company = `<section class="band" id="company"><div class="wrap company"><div class="earth"><div id="globe"><img src="/img/globe.webp" width="1000" height="1000" alt="Earth at night, showing the Americas"></div><button id="globe-pause" type="button" hidden>Pause globe</button></div>
-<div><h2>Close to your teams, on three continents</h2><dl class="figures"><div><dt>${markets.now.length}</dt><dd><b>countries where we work now</b>${markets.now.join(', ')}</dd></div><div><dt>${markets.next.length}</dt><dd><b>markets opening next</b>${markets.next.join(', ')}</dd></div><div><dt>${solutions.length}</dt><dd><b>business functions covered</b>From the first sales lead to the last purchase order</dd></div></dl>
-<ul class="marks">${certifications.map(([t]) => `<li>${t}</li>`).join('')}</ul></div></div></section>`;
-
-// One invoice, followed from inbox to payment. All names and amounts are made up.
-const next = (n, text) => `<button class="btn" type="button" data-next="${n}">${text}</button>`;
-const work = [
-  ['Invoice arrives', 'The agent watches the inbox and picks up each invoice as it comes in.',
-    `<div class="sheet"><p class="from"><span class="av">S</span><span><b>Sample Supplier Ltd</b>To: accounts payable</span></p><h4>Invoice 4471 for your July order</h4><p>Please find our invoice attached. Payment is due in 30 days.</p><p class="file">invoice-4471.pdf</p></div>${next(1, 'See what the agent reads')}`],
-  ['Agent reads it', 'It finds the fields that matter, whatever the layout.',
-    `<div class="sheet"><h4>Invoice 4471</h4><dl class="fields"><div><dt>Supplier</dt><dd>Sample Supplier Ltd</dd></div><div><dt>Purchase order</dt><dd>PO 2208</dd></div><div><dt>Items</dt><dd>40 units</dd></div><div><dt>Total</dt><dd>$12,480</dd></div></dl></div>${next(2, 'See what it checks')}`],
-  ['Agent checks it', 'It compares the invoice with the order, the delivery, and your limits.',
-    `<div class="sheet"><h4>Three-way match</h4><dl class="fields"><div><dt>Units ordered and received</dt><dd class="ok">40 of 40</dd></div><div><dt>Purchase order total</dt><dd>$12,000</dd></div><div><dt>Invoice total</dt><dd>$12,480</dd></div><div class="flag"><dt>Difference</dt><dd>$480, or 4%. Your limit is 2%.</dd></div></dl></div>${next(3, 'See who decides')}`],
-  ['A person decides', 'The invoice is over your limit, so the agent stops and asks.',
-    `<div class="sheet"><p class="tag">Needs your decision</p><h4>Invoice 4471 is $480 over the order</h4><p>The unit price went from $300 to $312. All 40 units arrived.</p><p class="actions"><button class="btn" type="button" data-decision="paid">Approve $12,480</button><button class="btn line" type="button" data-decision="back">Return to supplier</button></p></div><p class="hint">Your turn.</p>`],
-  ['Agent finishes', 'It completes the work in your systems and keeps a record of every step.',
-    `<div class="sheet" id="work-end" data-end="paid"><h4 class="paid">Approved and scheduled for payment</h4><h4 class="back">Returned to the supplier</h4><ol class="log"><li>Invoice read from the inbox</li><li>Matched to PO 2208 and the delivery</li><li>4% difference sent to a person</li><li class="paid">Approved by your team</li><li class="paid">Posted to the ledger, payment set for the due date</li><li class="back">Returned by your team</li><li class="back">Note drafted to the supplier, asking for the agreed price</li></ol></div>${btn('/solutions/finance', 'See the finance solution')}`],
-];
-const demo = `<section id="work"><div class="band"><div class="wrap work"><div class="work-side"><h2>Five steps, one of them yours</h2><p>A supplier has billed 4% over the order. Follow what the agent does about it.</p>
-<div id="work-steps" role="tablist" aria-label="Steps" aria-orientation="vertical" hidden>${work.map(([t, d], i) => `<button type="button" role="tab" id="work-tab-${i}" aria-controls="work-${i}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></div>
-<div class="stage">${work.map(([t, d, html], i) => `<div role="tabpanel" id="work-${i}" aria-labelledby="work-tab-${i}"><h3>${t}</h3><p class="say-what">${d}</p>${html}</div>`).join('')}<p class="sample">Sample data</p></div></div></div></section>`;
-
 const offers = [
   ['Open jobs', 'Search current technology roles, and apply online.', site.app + '/careers', 'Search jobs', 'M12 18H44V46H12ZM21 18V11H35V18M12 30H44'],
   ['Job alerts', 'Hear about a new role when it is posted.', site.app + '/alerts', 'Set an alert', 'M16 38V26A12 12 0 0 1 40 26V38L45 43H11ZM24 48H32M28 8V14'],
   ['Get represented', 'Between contracts? We market you to hiring companies.', '/individuals#represented', 'How it works', 'M8 30L18 20L28 24L38 20L48 30M18 20V38L28 46L38 38V20'],
   ['Your own AI job agent', 'It applies to roles from your own email, in your voice.', '/individuals#tools', 'See the career tools', 'M14 20H42V42H14ZM28 20V11M22 29V33M34 29V33M8 27V35M48 27V35'],
 ];
-const people = `<section class="band" id="people"><div class="wrap"><div class="people"><div><h2>Between projects, or ready for a better one?</h2><p>Technology professionals use our tools to find roles and get in front of hiring companies. Joining is free.</p><p class="actions">${btn('/individuals', 'Explore for individuals')}</p></div><ul>${offers.map(([t, d, h, , ic]) => `<li><a href="${h}">${icon(ic)}<span><b>${t}</b>${d}</span></a></li>`).join('')}</ul></div></div></section>`;
-
 const certs = `<section class="band" id="certifications"><div class="wrap"><div class="split"><h2>Credentials for your procurement file</h2><p>Buying through a supplier diversity or public-sector program? These are the certifications to cite.</p></div><div class="certs">${certifications.map(([t, d]) => `<div><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2L45 10V27C45 41 35 50 24 54C13 50 3 41 3 27V10Z"/><path d="M14 28L21 35L34 20"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>`;
 
 const presence = `<section class="band" id="presence"><div class="wrap"><div class="split"><h2>Five countries now, six markets next</h2>
@@ -129,19 +86,12 @@ const form = `<form id="inquiry" novalidate>
 export const pages = [
   { path: '/', title: 'Skill Inventions | AI agents, engineering, and technology talent',
     desc: 'Skill Inventions builds AI agents for finance, sales, HR, and six other parts of a business. In business since 2013, with engineers and talent to match.',
-    styles: ['/home.css'], scripts: ['/home.js', '/finder.js', '/globe.js'],
-    body: `${opening}
-${demo}
-${store}
-${offer}
-${answers}
-${company}
-${people}
-${cta('Which process would you hand over first?', 'Walk us through it. We will tell you what an agent could handle, what it should leave alone, and how to measure the difference.')}` },
+    styles: ['/home.css'],
+    body: opening },
 
   { path: '/how-we-work', title: 'How we work | Skill Inventions', desc: 'Every agent has a written charter, limits, an owner, and a reason to stop. See how a first project runs from choosing the process to the final verdict.',
     scripts: ['/home.js'],
-    body: `<section class="band pagehead"><div class="wrap solution even"><div><h1>An agent gets a job description before it gets a job</h1><p class="lead">One page says what it may do alone, what goes to a person, who owns the result, and what makes it stop. Nothing starts until that page is agreed.</p><p class="actions">${btn(site.booking, 'Book a call')}${btn('/#store', 'Find your first agent', 'line')}</p></div>${charter}</div></section>
+    body: `<section class="band pagehead"><div class="wrap solution even"><div><h1>An agent gets a job description before it gets a job</h1><p class="lead">One page says what it may do alone, what goes to a person, who owns the result, and what makes it stop. Nothing starts until that page is agreed.</p><p class="actions">${btn(site.booking, 'Book a call')}${btn('/solutions', 'Browse solutions', 'line')}</p></div>${charter}</div></section>
 ${path}
 <section class="band" id="agentic"><div class="wrap"><div class="split"><h2>Trust is earned one level at a time</h2><p>A new hire does not sign contracts on day one. Agents move up the same way, on the strength of their record.</p></div>
 <ol class="stages">${stages.map(([t, d], i) => `<li style="--s:${i}"><div class="split-bar"><i>${i < 3 ? 'People' : ''}</i><i>Agents</i></div><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
@@ -166,7 +116,7 @@ ${fits(c.fits)}
 ${c.roles ? cta('Have a role to fill?', 'Tell us the outcome, the stack, and the start date, and we will build the shortlist.') : cta('Not sure the groundwork is ready?', 'Show us the current setup. We will separate what has to be fixed now from what can wait.')}` })),
 
   { path: '/solutions', title: 'Agentic AI solutions | Skill Inventions', desc: 'Nine Agentic AI solutions for sales, business development, marketing, operations, technology support, finance, HR, vendor management, and procurement.',
-    body: `${head('Every team has a backlog. Start with the worst one.', 'Nine Agentic AI solutions, each with the agents, the handover points, and the measures that show progress.', btn('/#store', 'See where to start'))}
+    body: `${head('Every team has a backlog. Start with the worst one.', 'Nine Agentic AI solutions, each with the agents, the handover points, and the measures that show progress.', btn(site.booking, 'Book a call'))}
 <section class="band"><div class="wrap"><div class="shelf">${solutions.map(x => `<a href="/solutions/${x.slug}">${icon(x.icon)}<div><h2>${x.name}</h2><p>${x.lead}</p></div></a>`).join('')}</div></div></section>
 ${cta('Two backlogs, equally bad?', 'Describe them both. We will tell you which one is likely to pay back sooner, and why.')}` },
 
@@ -203,7 +153,7 @@ ${points('Where agents can help first', [['Document intake', 'Read applications 
 ${cta('Working on a solicitation?', 'Send the role family, agency, location, duration, and start date.')}` },
 
   { path: '/about', title: 'About | Skill Inventions', desc: 'Skill Inventions has put new technology to work for companies since 2013. Offices, markets, credentials, and how we run a project.',
-    body: `${head('New technology is easy to buy. We make it work.', 'Since 2013, Skill Inventions has helped companies get value from each new wave of technology, from mobile apps and cloud migrations to AI agents for finance, hiring, and IT support.', btn('/#store', 'See where to start') + btn(site.booking, 'Book a call', 'line'), facts([['2013', 'The year we started'], [markets.now.length, 'Countries where we work now'], [markets.next.length, 'Markets opening next'], [solutions.length, 'Business functions covered']]))}
+    body: `${head('New technology is easy to buy. We make it work.', 'Since 2013, Skill Inventions has helped companies get value from each new wave of technology, from mobile apps and cloud migrations to AI agents for finance, hiring, and IT support.', btn('/solutions', 'Browse solutions') + btn(site.booking, 'Book a call', 'line'), facts([['2013', 'The year we started'], [markets.now.length, 'Countries where we work now'], [markets.next.length, 'Markets opening next'], [solutions.length, 'Business functions covered']]))}
 ${presence}
 ${journey}
 <section class="band"><div class="wrap"><h2>How we work</h2>${defs([['Look before building', 'We learn how the work really happens, including the spreadsheet nobody mentions.'], ['Name an owner', 'Every project has one person on your side who can say yes, no, or stop.'], ['Ship something small', 'A working process in one team teaches more than a roadmap for ten.'], ['Report the result', 'You get the reading before, the reading after, and what we would change.']])}</div></section>

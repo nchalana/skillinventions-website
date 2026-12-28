@@ -8,6 +8,7 @@ import { ribbons } from './src/ribbons.mjs';
 
 rmSync('public', { recursive: true, force: true });
 cpSync('static', 'public', { recursive: true });
+mkdirSync('public/img', { recursive: true });
 for (const [name, svg] of Object.entries(ribbons)) writeFileSync(`public/img/${name}`, svg);
 for (const p of pages) {
   const file = `public${p.path === '/' ? '/index' : p.path}.html`;
