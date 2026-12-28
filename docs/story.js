@@ -1,11 +1,14 @@
-// Drives the pinned story on the homepage: scroll position picks the scene, years and keys jump to it.
+// Drives the pinned story on the homepage: the screen stands still and scrolling unfolds it, one step at a time.
 {
   const box = document.getElementById('story'), pin = box.querySelector('.pin'), $ = s => pin.querySelector(s);
   const low = matchMedia('(max-height:559px) and (orientation:landscape)'), upright = matchMedia('(max-width:959px),(orientation:portrait)'), tiny = matchMedia('(max-height:459px) and (orientation:portrait),(max-height:299px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const big = $('.mark.big'), halves = { skill: big.querySelector('[data-k=skill]'), inventions: big.querySelector('[data-k=inventions]') };
-  const stops = [...pin.querySelectorAll('.stop')], years = [...pin.querySelectorAll('.years [data-year]')];
+  const stops = [...pin.querySelectorAll('.stop')], years = [...pin.querySelectorAll('.years li')];
   // Scene lengths in screens of scroll.
-  const OPEN = .2, BACK = .8, STEP = .075, LAND = BACK + STEP * 8, SKILL = LAND + .3, INVENT = SKILL + .32, NEXT = INVENT + .5, EACH = .55, JOIN = NEXT + EACH * 7 + .1, END = JOIN + .95;
+  // Each year unfolds in order: the shift, the skill, the invention, then room to take it in.
+  const OPEN = .2, BACK = .8, STEP = .14, LAND = BACK + STEP * 8, SKILL = .3, INVENT = .72, EACH = 1.2, JOIN = LAND + EACH * 8, END = JOIN + 1.5;
+  // Resting places: the opening, the two names, two for each year (skill, then invention beside it), and today.
+  const TODAY = JOIN + .6, rests = [0, BACK, ...stops.flatMap((s, i) => [LAND + EACH * i + .5, LAND + EACH * i + .95]), TODAY];
   let on = false, tick = 0, bar = 72, tall = false;
   const clamp = x => Math.min(1, Math.max(0, x)), ease = x => x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2, part = (t, a, b) => ease(clamp((t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
   const show = (e, yes) => e.classList.toggle('on', yes);
@@ -34,12 +37,12 @@
     if (!on) return;
     const W = pin.clientWidth, H = pin.clientHeight, t = clamp((bar - box.getBoundingClientRect().top) / (box.offsetHeight - H)) * END;
     const open = part(t, OPEN, .72), land = part(t, LAND - .02, LAND + .28), join = part(t, JOIN, JOIN + .45);
-    const at = t < LAND ? 7 - Math.min(7, Math.max(0, Math.floor((t - BACK) / STEP))) : t < NEXT ? 0 : Math.min(7, 1 + Math.floor((t - NEXT) / EACH));
+    const at = t < LAND ? 7 - Math.min(7, Math.max(0, Math.floor((t - BACK) / STEP))) : Math.min(7, Math.floor((t - LAND) / EACH)), into = t - LAND - EACH * at;
     big.classList.toggle('ghosts', t > .7 && t < JOIN + .3);
     const back = t >= .74 && t < LAND, story = t >= LAND && t < JOIN + .08;
     show($('.say'), t < .32); show($('.ladder'), t < .28); show($('.names'), t > .6 && t < LAND + .05); show($('.years'), t > .7); show($('.today'), t > JOIN + .3);
-    stops.forEach((s, i) => { show(s, i === at && (back || story)); s.classList.toggle('peek', back); s.classList.toggle('has-skill', story && i === at && (i > 0 || t >= SKILL)); s.classList.toggle('has-invention', story && i === at && (i > 0 || t >= INVENT)); });
-    years.forEach((y, i) => { const now = t > BACK - .1 && i === at; now ? y.setAttribute('aria-current', 'step') : y.removeAttribute('aria-current'); y.classList.toggle('past', t >= LAND && i < at); });
+    stops.forEach((s, i) => { show(s, i === at && (back || story)); s.classList.toggle('peek', back); s.classList.toggle('has-skill', story && i === at && into >= SKILL); s.classList.toggle('has-invention', story && i === at && into >= INVENT); });
+    years.forEach((y, i) => { const now = t > BACK - .1 && i === at; y.classList.toggle('now', now); y.classList.toggle('past', t >= LAND && i < at); });
     big.querySelectorAll('[data-l]').forEach(l => { l.style.opacity = +l.dataset.l <= at ? 1 : 0; });
     const want = t < .74 || t > JOIN + .2 ? [201, 122, 226] : eras[at];
     look = { t, open, land, join, era: look.era.map((c, i) => c + (want[i] - c) * .5) };
@@ -85,6 +88,77 @@
   new IntersectionObserver(([x]) => { near = x.isIntersecting; if (near) start(); }).observe(box);
   addEventListener('resize', start);
 
+  const startY = () => box.getBoundingClientRect().top + scrollY - bar, screen = () => (box.offsetHeight - pin.clientHeight) / END;
+  let was = 0;
+  const go = y => { scrollTo({ top: y, behavior: 'instant' }); was = scrollY; }, ticks = () => performance.now();
+  let goal = 0, moving = 0, caught = false;
+  const halt = () => { cancelAnimationFrame(moving); moving = 0; };
+  // The nearest resting place ahead or behind, in pixels. Past the last one the page scrolls on as usual.
+  const next = (y, down) => { const all = rests.map(t => startY() + t * screen()); return down ? all.find(v => v > y + 2) : all.filter(v => v < y - 2).pop(); };
+  // One step: finish what a swipe or a key began. Longer stretches take longer.
+  const step = to => {
+    halt(); goal = to;
+    const a = scrollY, began = ticks(), ms = Math.min(1500, 380 + 620 * Math.abs(to - a) / screen());
+    const move = () => { const k = clamp((ticks() - began) / ms); go(mix(a, to, ease(k))); moving = k < 1 ? requestAnimationFrame(move) : 0; };
+    moving = requestAnimationFrame(move);
+  };
+  const inside = (y, down) => { const top = startY(), end = top + TODAY * screen(); return on && (down ? y > top - 4 && y < end - 2 : y > top + 2 && y < end + 2); };
+
+  // Mouse wheel and trackpad: the story follows the wheel one to one, up to the next resting place, and waits there.
+  // A trackpad keeps sending ever smaller movements after the fingers lift. Those never start another step.
+  const PAUSE = 900, GAP = 200;
+  let from = 0, last = 0, held = 0, left = 0, before = 0;
+  const follow = () => { const d = goal - scrollY; if (Math.abs(d) < 1) { go(goal); moving = 0; return; } go(scrollY + Math.sign(d) * Math.max(1, Math.abs(d) * .3)); moving = requestAnimationFrame(follow); };
+  addEventListener('wheel', e => {
+    if (ticks() - left > GAP) caught = false;
+    left = ticks();
+    if (e.ctrlKey || e.shiftKey || !e.deltaY || !e.cancelable || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest?.('header')) return;
+    const down = e.deltaY > 0, y = moving ? goal : scrollY, now = e.timeStamp, fresh = now - last > GAP, size = Math.abs(e.deltaY), fading = size < before || size < 4;
+    before = size; last = now;
+    if (!inside(y, down)) { if (held && !fresh && (now < held || fading)) e.preventDefault(); else halt(); return; }
+    e.preventDefault();
+    if (held && !fresh && (now < held || fading)) return;
+    if (fresh || held) { from = y; held = 0; }
+    const edge = next(from, down), to = y + e.deltaY * [1, 40, pin.clientHeight][e.deltaMode];
+    halt(); goal = down ? Math.min(edge, to) : Math.max(edge, to);
+    if (goal === edge) held = now + PAUSE;
+    follow();
+  }, { passive: false });
+
+  // Touch: the story follows the finger, and one swipe is one step, however hard it is.
+  let finger = null;
+  addEventListener('touchstart', e => {
+    if (e.touches.length > 1 || e.target.closest?.('header')) { finger = null; return; }
+    finger = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: moving ? goal : scrollY, ours: null };
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!finger || e.touches.length > 1) { finger = null; return; }
+    const dy = finger.y - e.touches[0].clientY, down = dy > 0;
+    if (finger.ours === null) { if (!dy) return; finger.ours = Math.abs(dy) >= Math.abs(finger.x - e.touches[0].clientX) && inside(finger.at, down) && e.cancelable; }
+    if (!finger.ours) return;
+    e.preventDefault(); halt(); finger.dy = dy;
+    const edge = dy ? next(finger.at, down) ?? finger.at : finger.at;
+    go(down ? Math.min(edge, finger.at + dy) : Math.max(edge, finger.at + dy));
+  }, { passive: false });
+  const lift = () => {
+    left = ticks();
+    if (finger?.ours) step(Math.abs(finger.dy) > 24 ? next(finger.at, finger.dy > 0) ?? finger.at : finger.at);
+    finger = null;
+  };
+  addEventListener('touchend', lift); addEventListener('touchcancel', lift);
+
+  // Keys: space, page and arrow keys take one step.
+  addEventListener('keydown', e => {
+    const down = e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey), up = e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey);
+    if (!down && !up || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('header,input,select,textarea,summary') || (e.key === ' ' && e.target.closest?.('a,button'))) return;
+    const y = moving ? goal : scrollY;
+    if (!inside(y, down)) return;
+    e.preventDefault();
+    if (!e.repeat || !moving) step(next(y, down));
+  });
+  // Tabbing to a link that is not on screen brings its part of the story back.
+  box.addEventListener('focusin', e => { if (!on || !e.target.matches(':focus-visible')) return; const t = e.target.closest('.say') ? 0 : e.target.closest('.today') ? TODAY : null; if (t !== null) { halt(); go(startY() + t * screen()); } });
+
   const ask = () => { tick ||= requestAnimationFrame(draw); };
   const set = () => {
     on = !calm.matches && !tiny.matches; tall = on && !low.matches && upright.matches;
@@ -96,16 +170,38 @@
     if (!on) { big.setAttribute('viewBox', '0 0 380 880'); Object.values(halves).forEach(h => h.removeAttribute('transform')); big.querySelectorAll('[data-l]').forEach(l => l.style.opacity = ''); }
     draw(); start();
   };
-  // In the scene a year is a scroll position, not an element, so its links are handled here.
-  const jump = year => {
-    const i = stops.findIndex(s => s.id === 'y' + year), t = i ? NEXT + EACH * (i - .5) : INVENT + .25;
-    scrollTo({ top: box.getBoundingClientRect().top + scrollY - bar + t / END * (box.offsetHeight - pin.clientHeight), behavior: 'smooth' });
+  const open = year => { halt(); go(startY() + rests[2 + 2 * stops.findIndex(s => s.id === 'y' + year)] * screen()); };
+  // The two ways out go straight there: scrolling past the years would only flash them by.
+  box.addEventListener('click', e => {
+    const a = e.target.closest('[href="#y2013"],[href="#work"]');
+    if (!a || !on) return;
+    if (a.hash === '#y2013' || a.getAttribute('href') === '#y2013') { e.preventDefault(); open(2013); return; }
+    const root = document.documentElement;
+    halt(); root.style.scrollBehavior = 'auto'; setTimeout(() => { root.style.scrollBehavior = ''; }, 100);
+  });
+  // Turning the device or resizing the window keeps the visitor at the same point of the story.
+  let place = null, size = '';
+  const keep = () => {
+    const now = [innerWidth, pin.clientHeight, box.offsetHeight].join();
+    if (on && size && now !== size && place !== null) { const t = place; halt(); go(startY() + t * screen()); }
+    size = now; note();
   };
-  box.addEventListener('click', e => { const a = e.target.closest('[data-year]'); if (a && on) { e.preventDefault(); jump(a.dataset.year); } });
+  const note = () => { const t = ((moving ? goal : scrollY) - startY()) / screen(); place = on && t > .02 && t < END ? t : null; };
+  // A flick that comes back up from the page below stops at today instead of running through the years.
+  was = scrollY;
+  const free = () => { caught = false; left = 0; };
+  addEventListener('touchstart', free, { passive: true }); addEventListener('mousedown', free); addEventListener('keydown', free);
+  addEventListener('scroll', () => {
+    const y = scrollY, end = startY() + TODAY * screen();
+    if (on && !moving && !finger?.ours && y < end - 1 && (caught || (was > end + 2 && (finger || ticks() - left < 2500)))) { caught = true; go(end); held = ticks() + PAUSE; }
+    was = scrollY;
+  }, { passive: true });
+  addEventListener('scroll', () => { if ([innerWidth, pin.clientHeight, box.offsetHeight].join() === size) note(); }, { passive: true });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
   [low, upright, tiny, calm].forEach(q => q.addEventListener('change', set));
-  set();
+  set(); keep();
+  addEventListener('resize', () => requestAnimationFrame(keep));
   document.fonts?.ready.then(ask);
   requestAnimationFrame(() => box.classList.add('ready'));
-  if (on && /^#y20\d\d$/.test(location.hash)) requestAnimationFrame(() => jump(location.hash.slice(2)));
+  if (on && /^#y20\d\d$/.test(location.hash)) requestAnimationFrame(() => open(location.hash.slice(2)));
 }
