@@ -1,5 +1,5 @@
-// The scrolling story at the top of the homepage. One set of markup: a pinned scene on a wide screen,
-// a plain list on phones, with reduced motion, and without scripts. See static/story.js and static/home.css.
+// The scrolling story at the top of the homepage. One set of markup: a pinned scene on every
+// screen size, and a plain list with reduced motion or without scripts. See static/story.js and static/home.css.
 import { site } from './config.mjs';
 import { story } from './story.mjs';
 import { scenes, team } from './iso.mjs';
@@ -19,5 +19,5 @@ export const opening = `${markDefs}<section id="story" aria-label="Skill Inventi
 <div class="names"><div class="skill"><h2>Skill</h2><p>What we learned</p></div><div class="inventions"><h2>Inventions</h2><p>What we built with it</p></div></div>
 <ol class="stops">${story.map(stop).join('')}</ol>
 <div class="today"><h2>Thirteen years of skill, in agents you can put to work now.</h2><p class="actions"><a class="btn" href="#work">Watch an agent work</a><a class="btn line" href="#store">Find your first agent</a></p></div>
-<nav class="years" aria-label="Years">${story.map(([y]) => `<a href="#y${y}" data-year="${y}">${y}</a>`).join('')}<a href="#work" class="skip-story">Go to today</a></nav>
-</div></section>`;
+<div class="years" role="navigation" aria-label="Years">${story.map(([y]) => `<a href="#y${y}" data-year="${y}">${y}</a>`).join('')}<a href="#work" class="skip-story"><span>Go to </span>today</a></div>
+</div></section><script src="/story.js"></script>`;

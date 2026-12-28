@@ -129,7 +129,7 @@ const form = `<form id="inquiry" novalidate>
 export const pages = [
   { path: '/', title: 'Skill Inventions | AI agents, engineering, and technology talent',
     desc: 'Skill Inventions builds AI agents for finance, sales, HR, and six other parts of a business. In business since 2013, with engineers and talent to match.',
-    styles: ['/home.css'], scripts: ['/story.js', '/home.js', '/finder.js', '/globe.js'],
+    styles: ['/home.css'], scripts: ['/home.js', '/finder.js', '/globe.js'],
     body: `${opening}
 ${demo}
 ${store}
@@ -148,7 +148,7 @@ ${path}
 ${answers.replace(btn('/how-we-work', 'See how we work', 'line'), btn(site.booking, 'Ask us directly', 'line')).replace(btn('/how-we-work', 'See how we work', 'line'), btn(site.booking, 'Ask us directly', 'line'))}
 ${cta('Which process would you put on trial?', 'Bring one that frustrates everybody. We will draft its charter with you on the call.')}` },
 
-  { path: '/individuals', side: 'individuals', title: 'For individuals: jobs, representation, and career tools | Skill Inventions', desc: 'Search open technology jobs, set job alerts, get represented to hiring companies, and use an AI agent and career tools for your job search. Free to join.',
+  { path: '/individuals', title: 'For individuals: jobs, representation, and career tools | Skill Inventions', desc: 'Search open technology jobs, set job alerts, get represented to hiring companies, and use an AI agent and career tools for your job search. Free to join.',
     body: `${head('Your next role, with an AI agent on your side', 'Search open technology jobs, let us represent you to hiring companies, and use career tools built for independent consultants. Joining is free.', btn(site.app + '/careers', 'Search open jobs') + btn(site.app + '/careers#talent-network', 'Join the talent network', 'line'), `<ul class="deck offers">${offers.map(([t, d, h, a]) => `<li><a href="${h}" aria-label="${t}: ${a}"><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul>`)}
 <section class="band" id="represented"><div class="wrap"><div class="split"><h2>On the bench? Let us represent you.</h2><p>Between contracts, most of the work is finding the right people to talk to. Through BenchOS, part of our StaffingOS platform, we do that part for you.</p></div>
 ${steps([['Tell us what you do best', 'Upload your resume and set your job preferences in the candidate portal.'], ['We find roles that fit', 'You are matched against new requirements and recent postings.'], ['We introduce you', 'A one-page profile goes to the hiring side, with your skills and recent roles.'], ['You see every step', 'Follow each submission and interview, and what it is waiting on.']])}<p class="actions">${btn(site.app + '/portal', 'Open the candidate portal')}</p></div></section>
