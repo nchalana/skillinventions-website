@@ -1,6 +1,7 @@
 import { site } from './config.mjs';
 import { opening } from './home.mjs';
 import { shift } from './reels.mjs';
+import { proof } from './staffing.mjs';
 import { scenes, team } from './iso.mjs';
 import { worldMap, shortlistArt, reportArt, layersArt, deck, facts } from './art.mjs';
 import { solutions, icon } from './solutions.mjs';
@@ -168,6 +169,8 @@ ${cta('Tell us what is stuck', 'A process, a project, or a role you cannot fill.
 ${site.offices.map(o => `<address><b>${o.country}</b>${[o.name, ...o.lines].join('<br>')}</address>`).join('')}</div>${form}</div></section>` },
 
   // The second homepage block on its own. Not linked from anywhere.
+  { path: '/block-3', title: 'StaffingOS: recruitment and workforce planning | Skill Inventions', desc: 'How StaffingOS changes recruitment, vendor management and workforce planning, with people making the decisions.', hidden: true,
+    styles: ['/reels.css'], body: `<h1 class="unseen">How StaffingOS changes recruitment and workforce planning</h1>${proof}<script src="/reels.js"></script>` },
   { path: '/whole-company', title: 'The whole company from above | Skill Inventions', desc: 'How AI agents work together across a company, with people in control.', hidden: true,
     styles: ['/reels.css'], body: `<h1 class="unseen">From work done by hand to a company that runs itself</h1>${shift}<script src="/reels.js"></script>` },
 

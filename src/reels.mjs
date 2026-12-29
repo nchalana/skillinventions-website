@@ -2,12 +2,12 @@
 // Photos and clips: Pexels, used under the Pexels license.
 import { site } from './config.mjs';
 
-const media = (id, pos, alt, cls = '') => id[0] === 'v'
+export const media = (id, pos, alt, cls = '') => id[0] === 'v'
   ? `<video class="${cls}" style="object-position:${pos}" src="/media/${id.slice(1)}.mp4" poster="/media/${id.slice(1)}.jpg" muted loop playsinline preload="none"${alt ? ` aria-label="${alt}"` : ' aria-hidden="true"'}></video>`
   : `<img class="${cls}" style="object-position:${pos}" src="/media/${id}.jpg" alt="${alt}">`;
-const call = `<p><a class="btn" href="${site.booking}">Book a call</a></p>`;
+export const call = `<p><a class="btn" href="${site.booking}">Book a call</a></p>`;
 // One journey in four stages. The marker at the bottom shows how far along the visitor is.
-const reel = (id, label, stages, under = '') => {
+export const reel = (id, label, stages, under = '') => {
   const cuts = stages.flatMap(([name, list], n) => list.map((c, i) => c.replace('<section class="cut', `<section data-stage="${n}" class="cut`).replace('>', i ? '>' : `><p class="stage">${name}</p>`)));
   return `<section class="reel" id="${id}" aria-label="${label}"><div class="frame"><div class="cuts">${under}${cuts.join('')}</div>
 <div class="rail"><button class="prev" type="button">Back</button><ol aria-hidden="true">${stages.map(([name]) => `<li><b>${name}</b><i></i></li>`).join('')}</ol><button class="still" type="button" aria-label="Pause video" hidden><span>Pause video</span></button><button class="next" type="button">Next</button></div></div></section>`;
