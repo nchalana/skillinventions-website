@@ -1,5 +1,6 @@
 import { site } from './config.mjs';
 import { opening } from './home.mjs';
+import { view } from './reels.mjs';
 import { scenes, team } from './iso.mjs';
 import { worldMap, shortlistArt, reportArt, layersArt, deck, facts } from './art.mjs';
 import { solutions, icon } from './solutions.mjs';
@@ -86,7 +87,7 @@ const form = `<form id="inquiry" novalidate>
 export const pages = [
   { path: '/', title: 'Skill Inventions | AI agents, engineering, and technology talent',
     desc: 'Skill Inventions builds AI agents for finance, sales, HR, and six other parts of a business. In business since 2013, with engineers and talent to match.',
-    styles: ['/home.css'],
+    styles: ['/home.css', '/reels.css'],
     body: opening },
 
   { path: '/how-we-work', title: 'How we work | Skill Inventions', desc: 'Every agent has a written charter, limits, an owner, and a reason to stop. See how a first project runs from choosing the process to the final verdict.',
@@ -165,6 +166,10 @@ ${cta('Tell us what is stuck', 'A process, a project, or a role you cannot fill.
     body: `<section class="band"><div class="wrap split contact"><div><h1>Tell us what is slowing you down</h1><p class="lead">Pick a time to talk, or write to us and we will reply by email.</p><p class="actions">${btn(site.booking, 'Book a call')}</p>
 <p class="direct"><a href="mailto:${site.email}">${site.email}</a><br><a href="tel:+1${site.phone.replace(/\D/g, '')}">${site.phone}</a></p>
 ${site.offices.map(o => `<address><b>${o.country}</b>${[o.name, ...o.lines].join('<br>')}</address>`).join('')}</div>${form}</div></section>` },
+
+  // Draft: the block planned to follow the ten departments. Not linked from anywhere.
+  { path: '/whole-company', title: 'The whole company from above | Skill Inventions', desc: 'How AI agents work together across a company, with people in control.', hidden: true,
+    styles: ['/reels.css'], body: `<h1 class="unseen">How agents work together across a company</h1>${view}<script src="/reels.js"></script>` },
 
   { path: '/404', title: 'Page not found | Skill Inventions', desc: 'This page does not exist.', hidden: true,
     body: head('This page does not exist', 'The address may have changed, or the link has a typo.', btn('/', 'Go to the home page') + btn('/contact', 'Contact us', 'line')) },

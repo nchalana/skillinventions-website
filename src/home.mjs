@@ -3,6 +3,7 @@
 import { site } from './config.mjs';
 import { story } from './story.mjs';
 import { scenes, team } from './iso.mjs';
+import { hours } from './reels.mjs';
 import { half, leaf, mark, markDefs } from './mark.mjs';
 
 const ghost = k => `<path class="ghost" d="${leaf[k]}"/>`;
@@ -19,4 +20,4 @@ export const opening = `${markDefs}<section id="story" aria-label="Skill Inventi
 <div class="names"><div class="skill"><h2>Skill</h2><p>What we learned</p></div><div class="inventions"><h2>Inventions</h2><p>What we built with it</p></div></div>
 <ol class="stops">${story.map(stop).join('')}</ol>
 <div class="years"><ol aria-hidden="true">${story.map(([y]) => `<li>${y}</li>`).join('')}</ol><a href="#y2026" class="skip-story"><span>Go to&nbsp;</span>today</a></div>
-</div></section><script src="/story.js"></script>`;
+</div></section>${hours}<script src="/story.js"></script><script src="/reels.js"></script>`;
