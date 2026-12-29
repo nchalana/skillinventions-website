@@ -88,7 +88,7 @@ const form = `<form id="inquiry" novalidate>
 export const pages = [
   { path: '/', title: 'Skill Inventions | AI agents, engineering, and technology talent',
     desc: 'Skill Inventions builds AI agents for finance, sales, HR, and six other parts of a business. In business since 2013, with engineers and talent to match.',
-    styles: ['/home.css', '/reels.css'],
+    styles: ['/home.css', '/reels.css'], preload: ['/story.js', '/reels.js'],
     body: opening },
 
   { path: '/how-we-work', title: 'How we work | Skill Inventions', desc: 'Every agent has a written charter, limits, an owner, and a reason to stop. See how a first project runs from choosing the process to the final verdict.',

@@ -3,8 +3,8 @@
 import { site } from './config.mjs';
 
 export const media = (id, pos, alt, cls = '') => id[0] === 'v'
-  ? `<video class="${cls}" style="object-position:${pos}" src="/media/${id.slice(1)}.mp4" poster="/media/${id.slice(1)}.jpg" muted loop playsinline preload="none"${alt ? ` aria-label="${alt}"` : ' aria-hidden="true"'}></video>`
-  : `<img class="${cls}" style="object-position:${pos}" src="/media/${id}.jpg" alt="${alt}">`;
+  ? `<video class="${cls}" style="object-position:${pos}" src="/media/${id.slice(1)}.mp4" data-poster="/media/${id.slice(1)}.jpg" muted loop playsinline preload="none"${alt ? ` aria-label="${alt}"` : ' aria-hidden="true"'}></video>`
+  : `<img class="${cls}" style="object-position:${pos}" src="/media/${id}.jpg" alt="${alt}" loading="lazy">`;
 export const call = `<p><a class="btn" href="${site.booking}">Book a call</a></p>`;
 // One journey in four stages. The marker at the bottom shows how far along the visitor is.
 export const reel = (id, label, stages, under = '') => {
@@ -63,3 +63,5 @@ const running = [
   above('all', 'One company, with people in charge', p('The same company you saw at the start, now connected. Agents carry the work. Your people steer it.') + call, '', 'finish'),
 ];
 export const shift = reel('shift', 'From work done by hand to a company that runs itself', [['By hand', [opening, byHand]], ['Handed over', handed], ['Connected', connected], ['Self-running', running]], map);
+// On the homepage StaffingOS follows, so the button waits for the very end.
+export const journey = shift.replace(call, '');

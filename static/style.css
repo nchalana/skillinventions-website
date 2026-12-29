@@ -237,3 +237,4 @@ details div,details.wide div{position:static;width:auto;grid-template-columns:mi
 /* Phones held sideways get a slimmer header. */
 @media(max-height:559px) and (orientation:landscape){html{--bar:54px}.logo{width:176px}}
 @media(max-width:359px){.bar{gap:10px}.logo{width:172px}.menu{padding:0 12px}}
+@media(max-height:460px) and (max-width:1240px){nav.open{flex-flow:row wrap;align-items:center;gap:0 28px;padding-bottom:12px}nav.open>a,nav.open summary{padding:9px 0}nav.open .btn{margin:0 0 0 auto;padding:8px 18px}}

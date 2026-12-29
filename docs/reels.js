@@ -33,6 +33,21 @@
     const fake = on.some(l => l.startsWith('fake')); map.querySelector('.fake').style.opacity = fake ? 1 : 0; $$('.spot', map).forEach(s => s.classList.toggle('held', fake));
   };
 
+  // Pictures load in reading order, a few at a time, starting with the screen the visitor is on. The page itself comes first.
+  const queue = reels.flatMap(r => r.cuts.flatMap(c => $$('img,video', c).map(e => ({ e, c, r })))); let busy = 0, begun = false;
+  if (view) { const r = reels.find(r => r.box === view), c = view.querySelector('[data-links]'), i = queue.findIndex(q => q.c === c); queue.splice(i < 0 ? queue.length : i, 0, ...$$('video,img', map).map(e => ({ e, c, r }))); }
+  const fetchNext = () => {
+    while (begun && busy < 3 && queue.length) {
+      const r = reels.find(r => { const q = r.frame.getBoundingClientRect(); return q.top < innerHeight && q.bottom > 0; }), at = r && r.cuts[Math.max(0, r.at)];
+      const here = at ? queue.findIndex(q => q.r === r && r.cuts.indexOf(q.c) >= r.at) : -1, { e } = queue.splice(Math.max(0, here), 1)[0];
+      const img = e.tagName === 'IMG' ? e : new Image(), done = () => { busy--; fetchNext(); };
+      if (img === e) { if (e.complete && e.naturalWidth) continue; e.loading = 'eager'; } else { img.src = e.dataset.poster; e.poster = e.dataset.poster; }
+      busy++; img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+    }
+  };
+  const begin = () => { if (!begun) { begun = true; fetchNext(); } };
+  addEventListener('load', () => { if (!story || scrollY > 0) begin(); else { ['scroll', 'touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, begin, { once: true, passive: true })); setTimeout(begin, 2500); } });
+
   const play = () => reels.forEach(r => {
     const q = r.frame.getBoundingClientRect(), seen = live && !document.hidden && q.top < innerHeight * .6 && q.bottom > innerHeight * .4;
     $$('video', r.box).forEach(v => { const mine = v.closest('.city') ? r.cuts[r.at]?.dataset.links !== undefined : r.cuts[r.at]?.contains(v); if (seen && mine && !paused) v.play().catch(() => {}); else if (!v.paused) v.pause(); });

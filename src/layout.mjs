@@ -26,7 +26,7 @@ export const page = p => {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${p.title}</title><meta name="description" content="${p.desc}">
 ${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:image" content="${site.url}/og.png"><meta name="twitter:card" content="summary_large_image">`}
-<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/geologica.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">${(p.styles || []).map(f => `<link rel="stylesheet" href="${f}">`).join('')}${org}</head>
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>${(p.preload || []).map(f => `<link rel="preload" href="${f}" as="script">`).join('')}<link rel="stylesheet" href="/style.css">${(p.styles || []).map(f => `<link rel="stylesheet" href="${f}">`).join('')}${org}</head>
 <body>${header}<main id="main">${p.body}</main>${footer}<script src="/site.js" defer></script>${(p.scripts || []).map(f => `<script src="${f}" defer></script>`).join('')}</body></html>
 `;
 };
