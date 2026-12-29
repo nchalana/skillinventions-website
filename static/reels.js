@@ -2,7 +2,7 @@
 {
   const $$ = (s, e = document) => [...e.querySelectorAll(s)], story = document.getElementById('story');
   const tiny = matchMedia('(max-height:459px) and (orientation:portrait),(max-height:299px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const reels = $$('.reel').map(box => ({ box, frame: box.querySelector('.frame'), cuts: $$('.cut', box), dots: $$('.rail li', box), at: -1, timer: 0 }));
+  const reels = $$('.reel').map(box => ({ box, frame: box.querySelector('.frame'), cuts: $$('.cut', box), dots: $$('.rail li', box), stages: $$('.cut', box).map(c => +c.dataset.stage), at: -1, timer: 0 }));
   let live = false, bar = 72, moving = 0, goal = 0, paused = false, was = scrollY, stopAt = null, size = '';
   const now = () => performance.now(), put = y => { scrollTo({ top: y, behavior: 'instant' }); was = scrollY; };
   const topOf = e => e.getBoundingClientRect().top + scrollY - bar;
@@ -19,7 +19,7 @@
   const wire = () => {
     if (!map || !live) return;
     const W = map.clientWidth, H = map.clientHeight, names = $$('.spot', map).map(e => e.dataset.n), pairs = new Set(names.flatMap((n, i) => [`hub-${n}`, `${n}-${names[(i + 1) % names.length]}`]));
-    const cuts = view.querySelectorAll('[data-links]'); cuts.forEach(c => c.dataset.links.split(' ').forEach(l => l && l !== 'all' && pairs.add(l)));
+    const cuts = view.querySelectorAll('[data-links]'); cuts.forEach(c => c.dataset.links.split(' ').forEach(l => l && l.includes('-') && pairs.add(l)));
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = [...pairs].map(l => { const ends = l.split('-'), [a, b] = ends.map(point), hr = l === 'hub-hr' ? b : l === 'hr-procurement' ? a : null; if (hr) { const e = map.querySelector('[data-n=hr]'); hr[1] += e.offsetHeight / 2 + e.querySelector('span').offsetHeight * (l === 'hub-hr' ? 1 : .55) + 8; } const t = l.startsWith('fake') ? .62 : 1, cx = (a[0] + b[0]) / 2 * .62 + W / 2 * .38, cy = (a[1] + b[1]) / 2 * .62 + H * .46 * .38; const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; return t < 1 ? `<path data-l="${l}" class="bad" d="M${a[0]} ${a[1]}L${x} ${y}"/>` : `<path data-l="${l}" d="M${a[0]} ${a[1]}Q${cx} ${cy} ${x} ${y}"/>`; }).join('');
     $$('[data-from] .grow', view).forEach(g => { const [x, y] = point(g.closest('.cut').dataset.from); g.style.setProperty('--x', x + 'px'); g.style.setProperty('--y', y + 'px'); });
@@ -29,22 +29,23 @@
     if (!map) return;
     const cut = view.querySelector('.cut.on'), on = (cut?.dataset.links || '').split(' ').filter(Boolean), all = on[0] === 'all', near = l => $$('.spot', map).some((e, i, s) => l === `${e.dataset.n}-${s[(i + 1) % s.length].dataset.n}`);
     $$('path', svg).forEach(p => { const i = on.indexOf(p.dataset.l), yes = all ? p.dataset.l.startsWith('hub-') || near(p.dataset.l) : i >= 0; p.classList.toggle('lit', yes); p.style.setProperty('--i', yes && !all ? i : 0); });
-    $$('.spot', map).forEach(s => s.classList.toggle('lit', all || on.some(l => l.split('-').includes(s.dataset.n))));
+    $$('.spot', map).forEach(s => s.classList.toggle('lit', all || on[0] === 'each' || on.some(l => l.split('-').includes(s.dataset.n))));
     const fake = on.some(l => l.startsWith('fake')); map.querySelector('.fake').style.opacity = fake ? 1 : 0; $$('.spot', map).forEach(s => s.classList.toggle('held', fake));
   };
 
   const play = () => reels.forEach(r => {
     const q = r.frame.getBoundingClientRect(), seen = live && !document.hidden && q.top < innerHeight * .6 && q.bottom > innerHeight * .4;
-    $$('video', r.box).forEach(v => { const mine = v.closest('.city') ? !r.cuts[r.at]?.dataset.from : r.cuts[r.at]?.contains(v); if (seen && mine && !paused) v.play().catch(() => {}); else if (!v.paused) v.pause(); });
+    $$('video', r.box).forEach(v => { const mine = v.closest('.city') ? r.cuts[r.at]?.dataset.links !== undefined : r.cuts[r.at]?.contains(v); if (seen && mine && !paused) v.play().catch(() => {}); else if (!v.paused) v.pause(); });
   });
   const show = (r, n) => {
     if (n === r.at) return;
-    const ahead = n > r.at, cut = r.cuts[n]; r.at = n; r.box.dataset.at = n; clearTimeout(r.timer);
+    const ahead = n > r.at, cut = r.cuts[n]; r.at = n; r.box.dataset.at = n; r.box.dataset.set = cut.dataset.set || ''; clearTimeout(r.timer);
     r.cuts.forEach((c, i) => { c.classList.toggle('on', i === n); c.classList.remove('done'); });
-    r.dots.forEach((d, i) => { d.classList.toggle('now', i === n); d.classList.toggle('past', i < n); });
+    const stage = r.stages[n], first = r.stages.indexOf(stage), size = r.stages.filter(s => s === stage).length;
+    r.dots.forEach((d, i) => { d.classList.toggle('now', i === stage); d.classList.toggle('past', i < stage); d.style.setProperty('--fill', i < stage ? 1 : i > stage ? 0 : (n - first + 1) / size); });
     // Going forward, the repeat work shows first. Going back, the finished picture shows at once.
     if (cut.classList.contains('scene-cut') && ahead) r.timer = setTimeout(() => cut.classList.add('done'), 2400); else requestAnimationFrame(() => requestAnimationFrame(() => r.cuts[r.at] === cut && cut.classList.add('done')));
-    r.box.querySelector('.still').hidden = !(cut.querySelector('video') || (r.box === view && !cut.dataset.from));
+    r.box.querySelector('.still').hidden = !(cut.querySelector('video') || cut.dataset.links !== undefined);
     const every = rests(), here = rests().length - reels.slice(reels.indexOf(r)).reduce((s, x) => s + x.cuts.length, 0) + n;
     r.box.querySelector('.prev').disabled = here < 1; r.box.querySelector('.next').disabled = here >= every.length - 1;
     if (r.box === view) light();
@@ -123,7 +124,7 @@
 
   reels.forEach(r => r.box.addEventListener('click', e => {
     const b = e.target.closest('.rail button'); if (!b) return;
-    if (b.classList.contains('still')) { paused = !paused; $$('.still').forEach(s => s.textContent = paused ? 'Play video' : 'Pause video'); play(); return; }
+    if (b.classList.contains('still')) { paused = !paused; $$('.still').forEach(s => { const t = paused ? 'Play video' : 'Pause video'; s.firstChild.textContent = t; s.setAttribute('aria-label', t); s.classList.toggle('off', paused); }); play(); return; }
     const to = next(place(), b.classList.contains('next')); if (to !== undefined) step(to);
   }));
 
@@ -144,7 +145,7 @@
   const keep = () => { if (live && size && sig() !== size && stopAt !== null) { const i = stopAt; halt(); put(rests()[i]); } size = live ? sig() : ''; wire(); draw(); };
   const set = () => {
     live = !calm.matches && !tiny.matches; bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 72;
-    reels.forEach(r => { r.box.classList.toggle('live', live); r.box.style.setProperty('--n', r.cuts.length); if (!live) { delete r.box.dataset.at; r.at = -1; $$('video', r.box).forEach(v => v.pause()); } });
+    reels.forEach(r => { r.box.classList.toggle('live', live); r.box.style.setProperty('--n', r.cuts.length); if (!live) { delete r.box.dataset.at; delete r.box.dataset.set; r.at = -1; $$('video', r.box).forEach(v => v.pause()); } });
     size = live ? sig() : ''; wire(); draw();
   };
   [tiny, calm].forEach(q => q.addEventListener('change', set)); document.addEventListener('visibilitychange', play);

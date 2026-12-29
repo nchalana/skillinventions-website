@@ -1,6 +1,6 @@
 import { site } from './config.mjs';
 import { opening } from './home.mjs';
-import { view } from './reels.mjs';
+import { shift } from './reels.mjs';
 import { scenes, team } from './iso.mjs';
 import { worldMap, shortlistArt, reportArt, layersArt, deck, facts } from './art.mjs';
 import { solutions, icon } from './solutions.mjs';
@@ -167,9 +167,9 @@ ${cta('Tell us what is stuck', 'A process, a project, or a role you cannot fill.
 <p class="direct"><a href="mailto:${site.email}">${site.email}</a><br><a href="tel:+1${site.phone.replace(/\D/g, '')}">${site.phone}</a></p>
 ${site.offices.map(o => `<address><b>${o.country}</b>${[o.name, ...o.lines].join('<br>')}</address>`).join('')}</div>${form}</div></section>` },
 
-  // Draft: the block planned to follow the ten departments. Not linked from anywhere.
+  // The second homepage block on its own. Not linked from anywhere.
   { path: '/whole-company', title: 'The whole company from above | Skill Inventions', desc: 'How AI agents work together across a company, with people in control.', hidden: true,
-    styles: ['/reels.css'], body: `<h1 class="unseen">How agents work together across a company</h1>${view}<script src="/reels.js"></script>` },
+    styles: ['/reels.css'], body: `<h1 class="unseen">From work done by hand to a company that runs itself</h1>${shift}<script src="/reels.js"></script>` },
 
   { path: '/404', title: 'Page not found | Skill Inventions', desc: 'This page does not exist.', hidden: true,
     body: head('This page does not exist', 'The address may have changed, or the link has a typo.', btn('/', 'Go to the home page') + btn('/contact', 'Contact us', 'line')) },
