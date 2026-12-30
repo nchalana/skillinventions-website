@@ -1,5 +1,6 @@
 import { site } from './config.mjs';
 import { opening } from './home.mjs';
+import { draft } from './draft.mjs';
 import { shift } from './reels.mjs';
 import { proof } from './staffing.mjs';
 import { scenes, team } from './iso.mjs';
@@ -167,6 +168,10 @@ ${cta('Tell us what is stuck', 'A process, a project, or a role you cannot fill.
     body: `<section class="band"><div class="wrap split contact"><div><h1>Tell us what is slowing you down</h1><p class="lead">Pick a time to talk, or write to us and we will reply by email.</p><p class="actions">${btn(site.booking, 'Book a call')}</p>
 <p class="direct"><a href="mailto:${site.email}">${site.email}</a><br><a href="tel:+1${site.phone.replace(/\D/g, '')}">${site.phone}</a></p>
 ${site.offices.map(o => `<address><b>${o.country}</b>${[o.name, ...o.lines].join('<br>')}</address>`).join('')}</div>${form}</div></section>` },
+
+  // A draft of the homepage with a plain answer first and the guided start. Not linked from anywhere.
+  { path: '/draft', title: 'Skill Inventions | AI agents that run daily work', desc: 'AI agents that run your company’s daily work, with your people in charge.', hidden: true,
+    styles: ['/home.css', '/reels.css', '/draft.css'], preload: ['/draft.js', '/story.js', '/reels-draft.js'], scripts: ['/guide.js'], body: draft },
 
   // The second homepage block on its own. Not linked from anywhere.
   { path: '/block-3', title: 'StaffingOS: recruitment and workforce planning | Skill Inventions', desc: 'How StaffingOS changes recruitment, vendor management and workforce planning, with people making the decisions.', hidden: true,
